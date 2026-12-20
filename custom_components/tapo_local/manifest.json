@@ -1,0 +1,19 @@
+{
+  "domain": "tapo_local",
+  "name": "Tapo Local (TPAP, no cloud)",
+  "codeowners": ["@james-geiger"],
+  "config_flow": true,
+  "dhcp": [
+    {
+      "registered_devices": true
+    }
+  ],
+  "documentation": "https://github.com/james-geiger/tapo-local-ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/james-geiger/tapo-local-ha/issues",
+  "requirements": [
+    "git+https://github.com/james-geiger/tapo-local@v0.3.0#tapo-local==0.3.0"
+  ],
+  "version": "0.3.0"
+}

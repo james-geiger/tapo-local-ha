@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Tapo plug",
+        "description": "Enter the IP address of a Tapo plug that was put on Wi-Fi with tapo-local (not the Tapo app).",
+        "data": {
+          "host": "IP address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect. Check the IP, and that the plug was provisioned with tapo-local rather than the Tapo app.",
+      "unknown": "Unexpected error. See the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This plug is already set up.",
+      "not_tapo_local_device": "This device is not a Tapo plug added to Tapo Local."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "power": {
+        "name": "Power"
+      },
+      "today_energy": {
+        "name": "Energy today"
+      },
+      "month_energy": {
+        "name": "Energy this month"
+      },
+      "rssi": {
+        "name": "Wi-Fi signal"
+      }
+    }
+  }
+}
