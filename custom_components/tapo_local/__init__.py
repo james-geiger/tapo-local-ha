@@ -9,7 +9,13 @@ from homeassistant.core import HomeAssistant
 from .client import TapoClient
 from .coordinator import TapoCoordinator
 
-PLATFORMS = [Platform.SWITCH, Platform.SENSOR]
+PLATFORMS = [
+    Platform.BINARY_SENSOR,
+    Platform.BUTTON,
+    Platform.NUMBER,
+    Platform.SENSOR,
+    Platform.SWITCH,
+]
 
 type TapoConfigEntry = ConfigEntry[TapoCoordinator]
 

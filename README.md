@@ -8,7 +8,14 @@ Each plug gets:
 
 - a **switch** for the relay
 - sensors for **power** (W), **energy today** and **energy this month**
-- a **Wi-Fi signal** sensor, disabled by default
+- configuration controls: an **LED** switch, **auto-off** (switch and delay in minutes),
+  **overload protection** (switch and limit in watts) and a **restart** button
+- problem sensors for **overheated**, **overcurrent** and **overloaded**
+- **Wi-Fi signal** and **on time** sensors, disabled by default
+
+Entities appear only for features the plug answers to, so a plug without metering gets no
+power or energy sensors. Settings changed in the Tapo app or with `tapo` show up within about
+a minute.
 
 ## Before you start
 

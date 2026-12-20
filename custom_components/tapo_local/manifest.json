@@ -1,7 +1,9 @@
 {
   "domain": "tapo_local",
   "name": "Tapo Local (TPAP, no cloud)",
-  "codeowners": ["@james-geiger"],
+  "codeowners": [
+    "@james-geiger"
+  ],
   "config_flow": true,
   "dhcp": [
     {
@@ -15,5 +17,5 @@
   "requirements": [
     "git+https://github.com/james-geiger/tapo-local@v0.3.0#tapo-local==0.3.0"
   ],
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

@@ -7,28 +7,9 @@ from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from homeassistant.loader import async_get_dhcp
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from .common import MAC, FakeClient
+
 DOMAIN = "tapo_local"
-MAC = "aa:bb:cc:dd:ee:ff"
-
-
-class FakeClient:
-    hosts: list[str] = []
-
-    def __init__(self, host, *a, **k):
-        self.host = host
-        FakeClient.hosts.append(host)
-
-    async def call(self, method, params=None):
-        return {"device_on": True, "current_power": 5, "today_energy": 1, "month_energy": 2}
-
-    async def get_device_info(self):
-        return {"mac": "AA-BB-CC-DD-EE-FF", "model": "P115", "nickname": "Lamp"}
-
-    async def set_on(self, on):
-        pass
-
-    async def close(self):
-        pass
 
 
 def _entry(hass, host="10.0.0.5"):
@@ -52,7 +33,7 @@ async def test_manifest_registers_dhcp_matcher(hass):
 
 
 async def test_new_ip_updates_entry_and_reloads(hass):
-    FakeClient.hosts = []
+    FakeClient.reset()
     with patch("custom_components.tapo_local.TapoClient", FakeClient):
         entry = _entry(hass)
         assert await hass.config_entries.async_setup(entry.entry_id)
@@ -70,7 +51,7 @@ async def test_new_ip_updates_entry_and_reloads(hass):
 
 
 async def test_same_ip_changes_nothing(hass):
-    FakeClient.hosts = []
+    FakeClient.reset()
     with patch("custom_components.tapo_local.TapoClient", FakeClient):
         entry = _entry(hass)
         assert await hass.config_entries.async_setup(entry.entry_id)

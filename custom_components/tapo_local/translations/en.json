@@ -19,6 +19,25 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "overheated": {
+        "name": "Overheated"
+      },
+      "overcurrent": {
+        "name": "Overcurrent"
+      },
+      "overloaded": {
+        "name": "Overloaded"
+      }
+    },
+    "number": {
+      "auto_off_delay": {
+        "name": "Auto-off delay"
+      },
+      "overload_power": {
+        "name": "Overload limit"
+      }
+    },
     "sensor": {
       "power": {
         "name": "Power"
@@ -31,6 +50,20 @@
       },
       "rssi": {
         "name": "Wi-Fi signal"
+      },
+      "on_time": {
+        "name": "On time"
+      }
+    },
+    "switch": {
+      "led": {
+        "name": "LED"
+      },
+      "auto_off": {
+        "name": "Auto-off"
+      },
+      "overload_protection": {
+        "name": "Overload protection"
       }
     }
   }
